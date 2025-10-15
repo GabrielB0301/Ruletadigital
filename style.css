@@ -1,0 +1,288 @@
+body {
+  font-family: 'Arial', sans-serif;
+  text-align: center;
+  background: linear-gradient(135deg, #1a2a3a, #0d1b2a);
+  color: white;
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+h1 {
+  color: #ffcc00;
+  margin-bottom: 20px;
+  font-size: 24px;
+  text-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+}
+
+.contenedor {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.ruleta {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 8px solid #ffcc00;
+  position: relative;
+  overflow: hidden;
+  margin: 0 auto;
+  transition: transform 4s cubic-bezier(0.2, 0.8, 0.3, 1);
+  
+  background: conic-gradient(
+    from -4.86deg,
+    #008000 0deg 9.73deg,   
+    red 9.73deg 19.46deg,    
+    black 19.46deg 29.19deg, 
+    red 29.19deg 38.92deg,   
+    black 38.92deg 48.65deg, 
+    red 48.65deg 58.38deg,   
+    black 58.38deg 68.11deg, 
+    red 68.11deg 77.84deg,   
+    black 77.84deg 87.57deg, 
+    red 87.57deg 97.3deg,   
+    black 97.3deg 107.03deg, 
+    rgb(252, 4, 4) 107.03deg 116.76deg, 
+    rgb(3, 3, 3) 116.76deg 126.49deg, 
+    rgb(252, 2, 2) 126.49deg 136.22deg, 
+    rgb(5, 5, 5) 136.22deg 145.95deg, 
+    rgb(253, 2, 2) 145.95deg 155.68deg, 
+    rgb(0, 0, 0) 155.68deg 165.41deg, 
+    rgb(252, 2, 2) 165.41deg 175.14deg, 
+    rgb(3, 3, 3) 175.14deg 184.87deg, 
+    red 184.87deg 194.6deg,  
+    black 194.6deg 204.33deg, 
+    red 204.33deg 214.06deg, 
+    black 214.06deg 223.79deg, 
+    red 223.79deg 233.52deg, 
+    black 233.52deg 243.25deg, 
+    red 243.25deg 252.98deg, 
+    black 252.98deg 262.71deg, 
+    red 262.71deg 272.44deg, 
+    black 272.44deg 282.17deg, 
+    red 282.17deg 291.9deg,  
+    black 291.9deg 301.63deg, 
+    red 301.63deg 311.36deg, 
+    black 311.36deg 321.09deg, 
+    red 321.09deg 330.82deg, 
+    black 330.82deg 340.55deg, 
+    red 340.55deg 350.28deg, 
+    black 350.28deg 360deg   
+  );
+  box-shadow: 0 0 20px rgba(255, 204, 0, 0.3);
+  transform: rotate(0deg);
+}
+
+.ruleta::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, #222 60%, #000 100%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 4px solid #ffcc00;
+  z-index: 2;
+}
+
+.ruleta::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  background: #ffcc00;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+
+.numeros {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 4;
+}
+
+.numeros div {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  top: 50%;
+  left: 50%;
+  text-align: center;
+  line-height: 25px;
+  font-size: 12px;
+  font-weight: bold;
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+  margin-left: -12.5px;
+  margin-top: -12.5px;
+}
+
+.puntero {
+  width: 0;
+  height: 0;
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+  border-bottom: 25px solid #0400ff;
+  position: absolute;
+  top: -10px;
+  transform: translate(-50%) rotate(180deg);
+  left: 50%;
+  z-index: 10;
+}
+
+.panel-apuestas {
+  margin-top: 30px;
+  background: rgba(30, 40, 50, 0.8);
+  border-radius: 15px;
+  padding: 25px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.saldo {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.apuesta-cantidad {
+  margin-bottom: 20px;
+}
+
+.apuesta-cantidad h3 {
+  color: #ffcc00;
+  margin-bottom: 10px;
+}
+
+input[type="number"] {
+  padding: 10px;
+  width: 100px;
+  text-align: center;
+  border-radius: 5px;
+  border: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 16px;
+}
+
+.opciones {
+  margin: 15px 0;
+}
+
+.opciones h3 {
+  color: #ffcc00;
+  margin-bottom: 10px;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  margin: 5px;
+  font-size: 16px;
+  transition: all 0.3s;
+}
+
+.rojo {
+  background-color: rgb(220, 20, 60);
+}
+
+.rojo:hover {
+  background-color: rgba(220, 20, 60, 0.9);
+}
+
+.negro {
+  background-color: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.negro:hover {
+  background-color: rgba(0, 0, 0, 0.9);
+}
+
+button {
+  background: linear-gradient(135deg, #ffcc00, #ffaa00);
+  color: black;
+  font-size: 1.1em;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 15px;
+  font-weight: bold;
+  transition: all 0.3s;
+  box-shadow: 0 5px 15px rgba(255, 204, 0, 0.3);
+}
+
+button:hover {
+  background: linear-gradient(135deg, #ffaa00, #ff8800);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 204, 0, 0.5);
+}
+
+#resultado {
+  margin-top: 30px;
+  font-size: 1.1em;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#color {
+  font-weight: bold;
+}
+
+.apuesta-numero {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.apuesta-numero .btn {
+  background: rgba(255, 255, 255, 0.1);
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.apuesta-numero .btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.btn.seleccionado {
+  box-shadow: 0 0 0 2px #ffcc00;
+}
+
+.verde {
+  background-color: #008000;
+}
+.verde:hover {
+  background-color: #00aa00;
+}

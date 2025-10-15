@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head> 
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Ruleta Digital de Casino</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1> Ruleta Digital de Casino </h1>
+
+  <div class="contenedor-ruleta">
+  <div class="contenedor">
+    <div class="ruleta" id="ruleta">
+      <div class="numeros" id="numeros"></div>
+    </div>
+    <div class="puntero"></div>
+  </div>
+</div>
+
+  <div class="panel-apuestas">
+    <h2>$ Saldo: <span id="saldo">1000</span> créditos</h2>
+
+    <label for="apuesta">Cantidad a apostar:</label>
+    <input type="number" id="apuesta" value="100" min="10" max="1000">
+
+    <div class="opciones">
+      <label><input type="radio" name="tipo" value="color" checked> Apostar por color</label>
+      <label><input type="radio" name="tipo" value="numero"> Apostar por número</label>
+    </div>
+
+    <div id="apuestaColor">
+      <button onclick="seleccionarColor('rojo')" class="btn rojo">Rojo</button>
+      <button onclick="seleccionarColor('negro')" class="btn negro">Negro</button>
+      <button class="btn verde" onclick="seleccionarColor('verde')">Verde </button>
+    </div>
+
+    <div id="apuestaNumero" style="display:none;">
+      <input type="number" id="numeroApostado" placeholder="Número (0-36)" min="0" max="36">
+    </div>
+
+    <button onclick="girarRuleta()"> Girar Ruleta</button>
+  </div>
+
+  <div id="resultado">
+    <h2>Resultado:</h2>
+    <p><strong>Número:</strong> <span id="num"></span></p>
+    <p><strong>Color:</strong> <span id="color"></span></p>
+    <p><strong>Paridad:</strong> <span id="paridad"></span></p>
+    <p><strong>Docena:</strong> <span id="docena"></span></p>
+    <h3 id="mensaje"></h3>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
